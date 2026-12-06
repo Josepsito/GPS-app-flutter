@@ -230,6 +230,7 @@ class TrackingController extends ChangeNotifier {
   Future<bool> _renovarToken() async {
     debugPrint('Renovando access token...');
     try {
+      final tokenAnterior = _sesion.token;
       final nuevos = await _api.renovarSesion(_sesion.refreshToken);
       _sesion = _sesion.copyWith(
         token: nuevos.token,
@@ -239,6 +240,16 @@ class TrackingController extends ChangeNotifier {
       await _store.guardar(_sesion);
       _fallosRenovacion = 0;
       _programarRenovacion();
+
+      // El canal ya abierto tiene el token viejo en la URL del handshake.
+      // Al rotar el access hay que volver a abrirlo, aunque siga conectado,
+      // para que la próxima reconexión no use una credencial vencida.
+      if (nuevos.token != tokenAnterior && _rastreando) {
+        _fallosWs = 0;
+        _proximoIntentoWs = null;
+        _socket.desconectar();
+        _conectarWs();
+      }
       debugPrint('Sesión renovada hasta '
           '${DateTime.fromMillisecondsSinceEpoch(nuevos.expiresAt)}');
       notifyListeners();
