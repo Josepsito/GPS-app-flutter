@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sólo se permite HTTP claro en hosts de desarrollo. En producción usa la URL
+  https://... de Tailscale Funnel (wss:// para el WebSocket) y no hace falta
+  añadir excepciones.
+  Si pruebas desde un celular con una IP de tu LAN (192.168.x.x), añádela
+  dentro de <domain-config>.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+        <!-- <domain includeSubdomains="true">192.168.1.50</domain> -->
+    </domain-config>
+</network-security-config>

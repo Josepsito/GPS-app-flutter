@@ -1,0 +1,48 @@
+group 'com.almoullim.background_location'
+version '1.0-SNAPSHOT'
+
+rootProject.allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Migrado a Built-in Kotlin (Flutter >= 3.44): ya no se aplica el plugin
+// kotlin-android ni se declara su classpath. Ver:
+// https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.almoullim.background_location'
+    compileSdk 35
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        minSdkVersion 23
+    }
+
+    lintOptions {
+        disable 'InvalidPackage'
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.android.gms:play-services-location:21.3.0'
+    // LocalBroadcastManager dejó de llegar transitivamente con compileSdk 35.
+    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
+}

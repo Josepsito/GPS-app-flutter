@@ -1,0 +1,21 @@
+.dart_tool/
+.packages
+.pub-cache/
+pubspec.lock
+build/
+.idea/
+.vscode/
+*.iml
+.gradle/
+local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+ios/Runner.xcworkspace/xcuserdata/
+ios/Runner.xcodeproj/xcuserdata/
+.env
+.env.*
+!.env.example
+
+# APKs generados
+*.apk

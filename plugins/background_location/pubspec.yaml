@@ -1,0 +1,31 @@
+name: background_location
+description: A Flutter plugin to get location updates in the background for both
+  Android and iOS. Uses CoreLocation for iOS and FusedLocationProvider for
+  Android.
+version: 0.13.2
+homepage: https://github.com/Almoullim/background_location
+repository: https://github.com/Almoullim/background_location
+
+environment:
+  sdk: '>=3.1.0 <4.0.0'
+  # Copia local migrada a Built-in Kotlin (requiere Flutter >= 3.44).
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  material_ui: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^5.0.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.almoullim.background_location
+        pluginClass: BackgroundLocationPlugin
+      ios:
+        pluginClass: BackgroundLocationPlugin

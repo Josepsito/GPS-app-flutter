@@ -1,0 +1,32 @@
+name: cliente_gps
+description: "App móvil del conductor: envía coordenadas al backend en tiempo real (iOS y Android)."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Foreground service en Android + UIBackgroundModes=location en iOS.
+  # Copia local de 0.13.2 con el bloque legacy de Flutter v1 eliminado
+  # (PluginRegistry.Registrar ya no existe en el engine actual).
+  background_location:
+    path: plugins/background_location
+  permission_handler: ^11.3.1
+
+  http: ^1.2.2
+  web_socket_channel: ^3.0.1
+  flutter_secure_storage: ^9.2.4
+  shared_preferences: ^2.3.2
+  material_ui: ^1.11.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,32 @@
+<!--
+  PEGA ESTAS CLAVES DENTRO DEL <dict> DE ios/Runner/Info.plist
+  (NO reemplaces el archivo completo: Flutter genera otras claves necesarias).
+-->
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>Necesitamos tu ubicación para enviar la posición del bus a la flota.</string>
+<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string>El rastreo continúa aunque la app esté en segundo plano para que la flota vea el bus en vivo.</string>
+<key>NSLocationAlwaysUsageDescription</key>
+<string>El rastreo continúa aunque la app esté en segundo plano para que la flota vea el bus en vivo.</string>
+
+<!-- Mantiene el proceso vivo entregando eventos de CoreLocation en background. -->
+<key>UIBackgroundModes</key>
+<array>
+    <string>location</string>
+    <string>fetch</string>
+</array>
+
+<!--
+  Producción (Tailscale Funnel): NO cambiar, https/wss están permitidos por ATS.
+  Para probar con http:// IP local en iPhone físico, cambia temporalmente
+  NSAllowsArbitraryLoads a true (o añade NSExceptionDomains para esa IP).
+-->
+<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <false/>
+    <key>NSAllowsLocalNetworking</key>
+    <true/>
+</dict>
+<key>NSLocalNetworkUsageDescription</key>
+<string>Se usa para conectarse al servidor GPS de la red local durante las pruebas.</string>

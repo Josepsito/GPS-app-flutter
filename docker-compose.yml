@@ -1,0 +1,35 @@
+services:
+  flutter-check:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cliente-gps-check
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - flutter_pub_cache:/opt/pub-cache
+      - gradle_cache:/opt/gradle
+    command: >
+      sh -c "flutter pub get && flutter analyze && flutter test"
+
+  android-apk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cliente-gps-apk
+    env_file:
+      - .env
+    depends_on:
+      flutter-check:
+        condition: service_completed_successfully
+    volumes:
+      - .:/app
+      - flutter_pub_cache:/opt/pub-cache
+      - gradle_cache:/opt/gradle
+    command: >
+      sh -c "flutter pub get && flutter build apk --$${FLUTTER_BUILD_MODE:-release} --dart-define=API_BASE_URL=$${API_BASE_URL:-http://10.0.2.2:8080/api/v1} --dart-define=GPS_RENOVACION_MINUTOS=$${GPS_RENOVACION_MINUTOS:-0}"
+
+volumes:
+  flutter_pub_cache:
+  gradle_cache:
